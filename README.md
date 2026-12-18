@@ -1,29 +1,29 @@
-# 🛡️ Intelligent Network Anomaly Detection System
+# Intelligent Network Anomaly Detection System
 
 > Final year project — **Computer Systems & Networks Engineering**, Faculty of Sciences of Gabès (Tunisia)
 
 An end-to-end, fully open-source platform that **collects logs from multi-vendor network devices**, **detects anomalies in real time with Machine Learning**, and presents the results through **Grafana dashboards**, **email alerts** and **SONA**, a local AI assistant.
 
-> ℹ️ The logs in this repository come from the **EVE-NG simulation lab**, not from a production network. Credentials have been replaced with placeholders.
+> The logs in this repository come from the **EVE-NG simulation lab**, not from a production network. Credentials have been replaced with placeholders.
 
 ---
 
-## 🧭 Architecture
+## Architecture
 
 ```mermaid
 flowchart LR
-    A["🌐 EVE-NG lab<br/>Cisco · Juniper · Huawei · Aruba"] -->|Syslog UDP 514| B["📥 rsyslog<br/>Ubuntu Server"]
-    B -->|Samba share| C["🐍 Python parsers<br/>vendor auto-detection"]
-    C --> D[("🐘 PostgreSQL<br/>raw_logs · logs")]
-    D --> E["🌲 Isolation Forest<br/>+ business rules"]
+    A["EVE-NG lab<br/>Cisco · Juniper · Huawei · Aruba"] -->|Syslog UDP 514| B["rsyslog<br/>Ubuntu Server"]
+    B -->|Samba share| C["Python parsers<br/>vendor auto-detection"]
+    C --> D[("PostgreSQL<br/>raw_logs · logs")]
+    D --> E["Isolation Forest<br/>+ business rules"]
     E -->|is_anomaly · anomaly_score| D
-    D --> F["📊 Grafana<br/>dashboards"]
-    D --> G["📧 Email alerts<br/>& weekly PDF report"]
-    D --> H["🤖 SONA assistant<br/>Mistral · Ollama · Flask"]
+    D --> F["Grafana<br/>dashboards"]
+    D --> G["Email alerts<br/>& weekly PDF report"]
+    D --> H["SONA assistant<br/>Mistral · Ollama · Flask"]
     H -.embedded in.-> F
 ```
 
-## ✨ Key features
+## Key features
 
 - **Multi-vendor network simulation** — routers and L2/L3 switches, VLANs and OSPF, built in **EVE-NG**
 - **Centralized log collection** — devices send Syslog to **rsyslog** on Ubuntu Server, one file per device
@@ -33,7 +33,7 @@ flowchart LR
 - **Visualization & alerting** — Grafana dashboards, email alerts for anomalies outside working hours, and an automatic weekly PDF report
 - **SONA AI assistant** — a local chatbot (Mistral 7B via Ollama, served with Flask) that answers questions about the network state in natural language
 
-## 🛠️ Tech stack
+## Tech stack
 
 | Layer | Technologies |
 |---|---|
@@ -46,7 +46,7 @@ flowchart LR
 | AI assistant | Ollama, Mistral 7B, Flask |
 | Alerting | SMTP email alerts, weekly PDF reports |
 
-## 📁 Repository structure
+## Repository structure
 
 ```
 network-anomaly-detection/
@@ -72,7 +72,7 @@ network-anomaly-detection/
 └── config/db_config.example.ini     # Configuration template (no real credentials)
 ```
 
-## 🚀 Getting started
+## Getting started
 
 ```bash
 git clone https://github.com/zainab463/network-anomaly-detection.git
@@ -96,6 +96,6 @@ Then:
 - **Start SONA** (requires Ollama with the `mistral` model): `pip install -r chatbot/requirements.txt`, then `python chatbot/app.py`
 - **Weekly report**: set the `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_TO` environment variables, then `python weekly_report.py`
 
-## 👩‍💻 Author
+## Author
 
 **Zainab Miladi** — [@zainab463](https://github.com/zainab463)
