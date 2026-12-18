@@ -1,0 +1,23 @@
+# Real configuration (credentials)
+config/db_config.ini
+.env
+
+# Runtime state
+log_positions.json
+scripts/log_positions.json
+logs/
+*.log.backup
+rapport_reseau_*.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+env/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

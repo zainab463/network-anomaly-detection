@@ -1,0 +1,35 @@
+# LOGS DE TEST HUAWEI
+
+# Interface Events
+Jan 15 10:30:45 2024 test-sw1-hua %%01IFNET/4/LINK_STATE(l): GigabitEthernet0/0/1 link status is Up.
+Jan 15 10:31:00 2024 test-sw1-hua %%01IFNET/4/LINK_STATE(l): GigabitEthernet0/0/2 link status is Down.
+Jan 15 10:32:00 2024 test-rt1-hua %%01IFNET/4/LINK_STATE(l): Ethernet0/0/0 link status is Up.
+
+# Authentication
+Jan 15 10:33:00 2024 test-rt1-hua %%01SSH/4/SSH_LOGIN(l): User admin login successfully from 192.168.1.50.
+Jan 15 10:34:00 2024 test-sw1-hua %%01SSH/4/SSH_LOGOUT(l): User admin logout from 192.168.1.50.
+Jan 15 10:35:00 2024 test-rt1-hua %%01SSH/4/SSH_FAIL(l): User hacker failed to login from 203.0.113.45.
+
+# Configuration
+Jan 15 10:36:00 2024 test-sw1-hua %%01CFM/3/HWCFGCHANGE: Configuration was changed. The current change number is 15. It was changed by admin through the terminal.
+Jan 15 10:37:00 2024 test-rt1-hua %%01CFM/5/CFGSAVE: Configuration was saved to flash by admin.
+
+# Routing - OSPF
+Jan 15 10:38:00 2024 test-rt1-hua %%01OSPF/5/OSPF_NBR_CHG: OSPF neighbor 10.0.0.2 state changed from Down to Full on interface GigabitEthernet0/0/1.
+Jan 15 10:39:00 2024 test-rt2-hua %%01OSPF/5/OSPF_NBR_CHG: OSPF neighbor 10.0.0.3 state changed from Full to Down on interface GigabitEthernet0/0/2.
+
+# Routing - BGP
+Jan 15 10:40:00 2024 test-rt1-hua %%01BGP/5/BGP_SESSION_UP: BGP session with peer 10.0.0.4 state changed to Established.
+Jan 15 10:41:00 2024 test-rt2-hua %%01BGP/5/BGP_SESSION_DOWN: BGP session with peer 10.0.0.5 state changed to Idle.
+
+# VLAN
+Jan 15 10:42:00 2024 test-sw1-hua %%01L2IF/5/VLAN_CREATE: VLAN 100 was created.
+Jan 15 10:43:00 2024 test-sw1-hua %%01L2IF/5/VLAN_DELETE: VLAN 200 was deleted.
+
+# System
+Jan 15 10:44:00 2024 test-rt1-hua %%01DEVM/3/CPUUSAGE_EXCEED: CPU usage exceeded 90 percent on slot 0.
+Jan 15 10:45:00 2024 test-sw1-hua %%01DEVM/2/MEM_USAGE_RISE: Memory usage on slot 0 exceeded 85 percent.
+Jan 15 10:46:00 2024 test-rt1-hua %%01DEVM/1/TEMP_MINOR_ALARM: Temperature on slot 0 exceeded minor alarm threshold (75C).
+
+# STP
+Jan 15 10:47:00 2024 test-sw1-hua %%01MSTP/5/TOPOLOGYCHANGE: Instance 0 topology changed on port GigabitEthernet0/0/10.

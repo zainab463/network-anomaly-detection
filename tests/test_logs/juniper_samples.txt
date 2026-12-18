@@ -1,0 +1,31 @@
+# LOGS DE TEST JUNIPER
+
+# Interface Events
+2024-01-15T10:30:45 test-rt1-jun mib2d[1234]: SNMP_TRAP_LINK_UP: ifIndex 512, ifAdminStatus up(1), ifOperStatus up(1)
+2024-01-15T10:31:00 test-rt1-jun mib2d[1234]: SNMP_TRAP_LINK_DOWN: ifIndex 513, ifAdminStatus down(2), ifOperStatus down(2)
+
+# Authentication
+2024-01-15T10:32:00 test-rt1-jun mgd[5678]: UI_LOGIN_EVENT: User 'admin' logged in via ssh from host 192.168.1.50
+2024-01-15T10:33:00 test-rt1-jun mgd[5678]: UI_LOGOUT_EVENT: User 'admin' logged out from ssh
+2024-01-15T10:34:00 test-rt1-jun mgd[5678]: UI_AUTH_FAILURE: Failed authentication for user 'hacker' from 203.0.113.45
+
+# Configuration
+2024-01-15T10:35:00 test-rt1-jun mgd[5678]: UI_COMMIT: User 'admin' requested 'commit' operation (comment: regular update)
+2024-01-15T10:36:00 test-rt1-jun mgd[5678]: UI_LOAD_JUNOS_FILE: User 'admin' loaded configuration file 'test-rt1-jun-config.txt'
+
+# Routing - BGP
+2024-01-15T10:37:00 test-rt1-jun rpd[910]: BGP_NEIGHBOR_STATE_CHANGED: BGP peer 10.0.0.2 changed state from Idle to Established
+2024-01-15T10:38:00 test-rt1-jun rpd[910]: BGP_NEIGHBOR_STATE_CHANGED: BGP peer 10.0.0.3 changed state from Established to Idle
+
+# Routing - OSPF
+2024-01-15T10:39:00 test-rt1-jun rpd[910]: OSPF_NBRCHANGE: OSPF neighbor 10.0.0.4 state changed from Init to Full
+2024-01-15T10:40:00 test-rt1-jun rpd[910]: OSPF_NBRCHANGE: OSPF neighbor 10.0.0.5 state changed from Full to Down
+
+# System - Chassis
+2024-01-15T10:41:00 test-rt1-jun chassisd[1112]: CHASSIS_FAN_OK: Fan Tray 0 fan speed returned to normal
+2024-01-15T10:42:00 test-rt1-jun chassisd[1112]: CHASSIS_FAN_ALARM: Fan Tray 1 fan speed critical
+2024-01-15T10:43:00 test-rt1-jun chassisd[1112]: CHASSIS_TEMPERATURE_CHECK: Temperature 75C on Routing Engine 0
+
+# System - General
+2024-01-15T10:44:00 test-rt1-jun kernel: SYSTEM: System boot completed after software upgrade
+2024-01-15T10:45:00 test-rt1-jun rpd[910]: RPD_OS_MEMHIGH: Memory usage has exceeded 90 percent

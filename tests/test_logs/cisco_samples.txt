@@ -1,0 +1,38 @@
+# LOGS DE TEST CISCO
+
+# Interface Events
+Jan 15 10:30:45 Router1 %LINEPROTO-5-UPDOWN: Line protocol on Interface GigabitEthernet0/1, changed state to up
+Jan 15 10:31:12 Switch1 %LINK-3-UPDOWN: Interface FastEthernet0/24, changed state to down
+Jan 15 10:32:00 Router2 %LINEPROTO-5-UPDOWN: Line protocol on Interface Serial0/0/0, changed state to up
+
+# Authentication
+Jan 15 10:33:00 Switch2 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: admin] from 192.168.1.50 via SSH
+Jan 15 10:34:15 Router1 %SEC_LOGIN-4-LOGIN_FAILURE: Login failed [user: hacker] from 203.0.113.45 via Telnet
+
+
+
+
+# Configuration
+Jan 15 10:38:00 Switch1 %SYS-5-CONFIG_I: Configured from console by admin on vty0
+Jan 15 10:39:00 Router1 %SYS-5-CONFIG_I: Configuration saved to flash
+
+# Routing - OSPF
+Jan 15 10:40:00 Router1 %OSPF-5-ADJCHG: Process 1, Nbr 10.0.0.2 on GigabitEthernet0/0 from LOADING to FULL
+Jan 15 10:41:00 Router2 %OSPF-5-ADJCHG: Process 1, Nbr 10.0.0.1 on GigabitEthernet0/1 from FULL to DOWN
+
+# Routing - BGP
+Jan 15 10:42:00 Router1 %BGP-5-ADJCHANGE: neighbor 10.0.0.3 Up
+Jan 15 10:43:00 Router2 %BGP-5-ADJCHANGE: neighbor 10.0.0.4 Down
+
+# STP
+Jan 15 10:44:00 Switch1 %SPANTREE-2-TOPOLOGYCHANGE: Topology change on VLAN 10
+Jan 15 10:45:00 Switch2 %SPANTREE-2-TOPOLOGYCHANGE: Topology change on VLAN 100
+
+# VLAN
+Jan 15 10:46:00 Switch1 %VLAN-5-CREATE: VLAN 200 created
+Jan 15 10:47:00 Switch2 %VLAN-5-DELETE: VLAN 150 deleted
+
+# System
+Jan 15 10:48:00 Router1 %SYS-3-CPUHOG: CPU utilization for process "BGP Router" is 95% for 5 seconds
+Jan 15 10:49:00 Switch1 %SYS-2-MALLOCFAIL: Memory allocation of 65536 bytes failed from process "SNMP Engine"
+Jan 15 10:50:00 Router2 %ENVMON-2-FAN: Fan 1 on power supply 0 has failed

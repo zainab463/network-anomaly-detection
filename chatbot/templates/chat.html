@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SONA</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg-primary: #111217;
+    --bg-secondary: #181b1f;
+    --bg-panel: #1f2228;
+    --bg-input: #0b0c0e;
+    --accent: #3274d9;
+    --accent-dim: rgba(50, 116, 217, 0.15);
+    --accent-glow: rgba(50, 116, 217, 0.3);
+    --danger: #f2495c;
+    --warning: #ff9830;
+    --success: #73bf69;
+    --text-primary: #d8d9da;
+    --text-secondary: #6e7074;
+    --text-mono: #8e9096;
+    --border: rgba(255,255,255,0.1);
+    --border-subtle: rgba(255,255,255,0.07);
+    --vendor-cisco: #1ba1e2;
+    --vendor-huawei: #cf0a2c;
+    --vendor-juniper: #84b135;
+    --vendor-aruba: #ff7f00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Header */
+  .header {
+    background: var(--bg-secondary);
+    border-bottom: 1px solid var(--border);
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+  }
+
+  .header-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  .header-info h1 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .header-info p {
+    font-size: 11px;
+    color: var(--text-secondary);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .status-dot {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--success);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  .dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--success);
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; box-shadow: 0 0 6px var(--success); }
+    50% { opacity: 0.4; box-shadow: none; }
+  }
+
+  /* Stats bar */
+  .stats-bar {
+    background: var(--bg-panel);
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 6px 16px;
+    display: flex;
+    gap: 16px;
+    flex-shrink: 0;
+    overflow-x: auto;
+  }
+
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .stat-label { color: var(--text-secondary); }
+  .stat-value { color: var(--accent); font-weight: 600; }
+  .stat-value.danger { color: var(--danger); }
+  .stat-value.warning { color: var(--warning); }
+  .stat-value.ok { color: var(--success); }
+
+  /* Messages area */
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .messages::-webkit-scrollbar { width: 4px; }
+  .messages::-webkit-scrollbar-track { background: transparent; }
+  .messages::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+  /* Message bubbles */
+  .message {
+    display: flex;
+    gap: 10px;
+    animation: fadeIn 0.3s ease;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { flex-direction: row-reverse; }
+
+  .avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+  }
+
+  .avatar.ai {
+    background: var(--accent-dim);
+    border: 1px solid var(--accent);
+    box-shadow: 0 0 8px var(--accent-glow);
+  }
+
+  .avatar.user-av {
+    background: rgba(100, 116, 139, 0.2);
+    border: 1px solid rgba(100, 116, 139, 0.4);
+  }
+
+  .bubble {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .bubble.ai {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    border-top-left-radius: 3px;
+  }
+
+  .bubble.user {
+    background: var(--accent-dim);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+    border-top-right-radius: 3px;
+  }
+
+  /* Severity badges in responses */
+  .bubble.ai strong { color: var(--accent); }
+
+  .severity-critique { color: var(--danger); font-weight: 700; }
+  .severity-elevee { color: var(--warning); font-weight: 700; }
+  .severity-normale { color: var(--success); font-weight: 700; }
+
+  /* Code blocks in AI responses */
+  .bubble.ai code {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    background: rgba(0,0,0,0.4);
+    border: 1px solid var(--border-subtle);
+    padding: 2px 6px;
+    border-radius: 4px;
+    color: var(--accent);
+  }
+
+  /* Welcome message */
+  .welcome {
+    text-align: center;
+    padding: 24px 16px;
+    color: var(--text-secondary);
+  }
+
+  .welcome h2 {
+    font-size: 16px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+  }
+
+  .welcome p {
+    font-size: 12px;
+    margin-bottom: 16px;
+    line-height: 1.6;
+  }
+
+  .quick-questions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  .quick-btn {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 12px;
+    text-align: left;
+    transition: all 0.2s;
+  }
+
+  .quick-btn:hover {
+    border-color: var(--accent);
+    background: var(--accent-dim);
+    color: var(--accent);
+  }
+
+  /* Typing indicator */
+  .typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 12px 14px;
+  }
+
+  .typing span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    animation: bounce 1.2s infinite;
+  }
+
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-6px); opacity: 1; }
+  }
+
+  /* Input area */
+  .input-area {
+    background: var(--bg-secondary);
+    border-top: 1px solid var(--border);
+    padding: 12px 16px;
+    flex-shrink: 0;
+  }
+
+  .input-row {
+    display: flex;
+    gap: 10px;
+    align-items: flex-end;
+  }
+
+  textarea {
+    flex: 1;
+    background: var(--bg-input);
+    border: 1px solid var(--border-subtle);
+    border-radius: 10px;
+    color: var(--text-primary);
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 13px;
+    padding: 10px 14px;
+    resize: none;
+    max-height: 100px;
+    min-height: 42px;
+    outline: none;
+    transition: border-color 0.2s;
+    line-height: 1.5;
+  }
+
+  textarea:focus { border-color: var(--accent); }
+  textarea::placeholder { color: var(--text-secondary); }
+
+  .send-btn {
+    width: 42px;
+    height: 42px;
+    background: var(--accent);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.2s;
+    flex-shrink: 0;
+    box-shadow: 0 0 12px var(--accent-glow);
+  }
+
+  .send-btn:hover { background: #00b8d9; transform: scale(1.05); }
+  .send-btn:disabled { background: var(--text-secondary); box-shadow: none; cursor: not-allowed; transform: none; }
+
+  .input-hint {
+    font-size: 10px;
+    color: var(--text-secondary);
+    margin-top: 6px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Vendor colors */
+  .vendor-cisco { color: var(--vendor-cisco); }
+  .vendor-huawei { color: var(--vendor-huawei); }
+  .vendor-juniper { color: var(--vendor-juniper); }
+  .vendor-aruba { color: var(--vendor-aruba); }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-icon">🛡️</div>
+  <div class="header-info">
+    <h1>SONA</h1>
+    <p>Smart Network Assistant</p>
+  </div>
+  <div class="status-dot">
+    <div class="dot"></div>
+    <span id="status-text">Connecté</span>
+  </div>
+</div>
+
+<!-- Stats bar -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-label">ANOMALIES 30min</span>
+    <span class="stat-value" id="stat-anomalies">—</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-label">|</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-label">MODÈLE</span>
+    <span class="stat-value ok">MISTRAL 7B</span>
+  </div>
+
+</div>
+
+<!-- Messages -->
+<div class="messages" id="messages">
+  <div class="welcome" id="welcome">
+    <h2>🤖 SONA</h2>
+    <p>Je surveille ton réseau en temps réel.<br>
+    Pose-moi une question sur la situation actuelle.</p>
+  </div>
+</div>
+
+<!-- Input -->
+<div class="input-area">
+  <div class="input-row">
+    <textarea
+      id="input"
+      placeholder="Posez votre question sur le réseau..."
+      rows="1"
+      onkeydown="handleKey(event)"
+      oninput="autoResize(this)"
+    ></textarea>
+    <button class="send-btn" id="send-btn" onclick="sendMessage()">➤</button>
+  </div>
+  <div class="input-hint">Entrée pour envoyer · Shift+Entrée pour nouvelle ligne</div>
+</div>
+
+<script>
+  let isLoading = false;
+
+  // Auto-resize textarea
+  function autoResize(el) {
+    el.style.height = 'auto';
+    el.style.height = Math.min(el.scrollHeight, 100) + 'px';
+  }
+
+  // Enter key handler
+  function handleKey(e) {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  }
+
+  // Quick question buttons
+  function quickAsk(btn) {
+    document.getElementById('input').value = btn.textContent.replace(/^[^\s]+\s/, '');
+    sendMessage();
+  }
+
+  // Add message to chat
+  function addMessage(content, type) {
+    const welcome = document.getElementById('welcome');
+    if (welcome) welcome.remove();
+
+    const messages = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = `message ${type}`;
+
+    const avatar = type === 'ai'
+      ? '<div class="avatar ai">🤖</div>'
+      : '<div class="avatar user-av">👤</div>';
+
+    const bubble = `<div class="bubble ${type}">${formatContent(content)}</div>`;
+
+    div.innerHTML = type === 'ai'
+      ? avatar + bubble
+      : bubble + avatar;
+
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+    return div;
+  }
+
+  // Format AI response (bold, code blocks)
+  function formatContent(text) {
+    return text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/`([^`]+)`/g, '<code>$1</code>')
+      .replace(/CRITIQUE/g, '<span class="severity-critique">CRITIQUE</span>')
+      .replace(/ÉLEVÉE/g, '<span class="severity-elevee">ÉLEVÉE</span>')
+      .replace(/NORMALE/g, '<span class="severity-normale">NORMALE</span>')
+      .replace(/\[CISCO\]/g, '<span class="vendor-cisco">[CISCO]</span>')
+      .replace(/\[HUAWEI\]/g, '<span class="vendor-huawei">[HUAWEI]</span>')
+      .replace(/\[JUNIPER\]/g, '<span class="vendor-juniper">[JUNIPER]</span>')
+      .replace(/\[ARUBA\]/g, '<span class="vendor-aruba">[ARUBA]</span>')
+      .replace(/\n/g, '<br>');
+  }
+
+  // Typing indicator
+  function showTyping() {
+    const messages = document.getElementById('messages');
+    const div = document.createElement('div');
+    div.className = 'message ai';
+    div.id = 'typing-indicator';
+    div.innerHTML = `
+      <div class="avatar ai">🤖</div>
+      <div class="bubble ai">
+        <div class="typing">
+          <span></span><span></span><span></span>
+        </div>
+      </div>`;
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function hideTyping() {
+    const el = document.getElementById('typing-indicator');
+    if (el) el.remove();
+  }
+
+  // Update stats bar
+  function updateStats(contextSummary) {
+    if (!contextSummary) return;
+    const match = contextSummary.match(/(\d+)/);
+    if (match) {
+      const nb = parseInt(match[1]);
+      const el = document.getElementById('stat-anomalies');
+      el.textContent = nb;
+      el.className = 'stat-value ' + (nb > 10 ? 'danger' : nb > 0 ? 'warning' : 'ok');
+    }
+  }
+
+  // Send message
+  async function sendMessage() {
+    if (isLoading) return;
+    const input = document.getElementById('input');
+    const question = input.value.trim();
+    if (!question) return;
+
+    isLoading = true;
+    document.getElementById('send-btn').disabled = true;
+    input.value = '';
+    input.style.height = 'auto';
+
+    addMessage(question, 'user');
+    showTyping();
+
+    try {
+      const response = await fetch('/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question })
+      });
+
+      const data = await response.json();
+      hideTyping();
+
+      if (data.error) {
+        addMessage('❌ Erreur : ' + data.error, 'ai');
+      } else {
+        addMessage(data.response, 'ai');
+        updateStats(data.context_summary);
+      }
+
+    } catch (err) {
+      hideTyping();
+      addMessage('❌ Impossible de contacter le serveur.', 'ai');
+    }
+
+    isLoading = false;
+    document.getElementById('send-btn').disabled = false;
+    input.focus();
+  }
+
+  // Load initial stats on page load
+  window.addEventListener('load', async () => {
+    try {
+      const res = await fetch('/ask', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ question: 'résumé rapide' })
+      });
+      // just to warm up stats — no display
+    } catch(e) {}
+  });
+</script>
+</body>
+</html>
