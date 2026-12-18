@@ -96,13 +96,6 @@ Then:
 - **Start SONA** (requires Ollama with the `mistral` model): `pip install -r chatbot/requirements.txt`, then `python chatbot/app.py`
 - **Weekly report**: set the `SMTP_USER`, `SMTP_PASSWORD` and `SMTP_TO` environment variables, then `python weekly_report.py`
 
-## 🔭 Future work
-
-- Deep learning models (LSTM Autoencoder, CNN + LSTM) for sequence-based detection
-- Explainability of detected anomalies with **SHAP**
-- Integration into a **Zero Trust** architecture
-- Extension to larger, multi-site networks
-
 ## 👩‍💻 Author
 
 **Zainab Miladi** — [@zainab463](https://github.com/zainab463)
